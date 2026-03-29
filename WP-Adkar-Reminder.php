@@ -10,6 +10,7 @@ Description: A simple plugin to remind every muslim of the daily Adkars on the W
 Author: MD-DEVZ TNL DIGITAL
 Version: 1.0
 Author URI: https://www.linkedin.com/in/mohamed-ayad-9466251b8/
+* License: GPL2+
 */
 
 function get_adkar()
@@ -60,11 +61,26 @@ function adkar()
 add_action('admin_notices', 'adkar');
 
 // Styling
+
+//Importing the font with WP recommended approach
+function wp_adkar_reminder_enqueue_fonts()
+{
+	if (apply_filters('wp_adkar_reminder_load_google_fonts', true)) {
+		wp_enqueue_style(
+			'wp-adkar-reminder-droid-kufi',
+			'https://fonts.googleapis.com/earlyaccess/droidarabickufi.css',
+			[],
+			null
+		);
+	}
+}
+add_action('admin_notices', 'wp_adkar_reminder_enqueue_fonts');
+
 function adkar_css()
 {
+
 	echo "
 	<style type='text/css'>
-	@import url(http://fonts.googleapis.com/earlyaccess/droidarabickufi.css);
 	#dikr {
 		float: right;
 		padding: 5px 10px;
