@@ -1,22 +1,25 @@
 <?php
 /**
- * @package WP Adkar Reminder
+ * @package Adkar Reminder
  * @version 1.0
  */
 /*
-Plugin Name: WP Adkar Reminder
+Plugin Name: Adkar Reminder
 Plugin URI: https://github.com/MD-DEVZ/WP-Adkar-Reminder-
 Description: A simple plugin to remind every muslim of the daily Adkars on the WordPress dashboard.
 Author: MD-DEVZ TNL DIGITAL
+Text Domain: adkar-reminder
 Version: 1.0
 Author URI: https://www.linkedin.com/in/mohamed-ayad-9466251b8/
 * License: GPL2+
 */
 
-function get_adkar()
+if (!defined('ABSPATH'))
+	exit;
+function adkar_reminder_get_adkar()
 {
 	/** ADKAR LIST*/
-	$adkar = array(
+	$adkar_reminder_adkar = array(
 		'اللّهُمَّ ما أصبح بي مِنْ نِعْمَةٍ أَو بِأَحَدٍ مِنْ خَلْقِك، فَمِنْكَ وَحْدَكَ لا شريكَ لَك، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْر',
 		'بِسمِ اللهِ الذي لا يَضُرُّ مَعَ اسمِهِ شَيءٌ في الأرْضِ وَلا في السّماءِ وَهوَ السّميعُ العَليم',
 		"حَسْبِيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ العَرْشِ العَظيم",
@@ -37,46 +40,48 @@ function get_adkar()
 
 
 	// RANDOM CHOICE OF A DIKR
-	return wptexturize($adkar[mt_rand(0, count($adkar) - 1)]);
+	return wptexturize($adkar_reminder_adkar[wp_rand(0, count($adkar_reminder_adkar) - 1)]);
 }
 
 // Echo the choosen line
-function adkar()
+function adkar_reminder_adkar()
 {
-	$chosen = get_adkar();
+	$chosen = adkar_reminder_get_adkar();
 	$lang = '';
 	if ('en_' !== substr(get_user_locale(), 0, 3)) {
 		$lang = ' lang="en"';
 	}
 
 	printf(
-		'<p id="dikr"><span class="screen-reader-text">%s </span><span dir="ltr"%s>%s</span></p>',
-		__('Your daily Reminder for Adkar:'),
-		$lang,
-		$chosen
+		esc_html(
+			'<p id="dikr"><span class="screen-reader-text">%s </span><span dir="ltr"%s>%s</span></p>',
+			__('Your daily Reminder for Adkar:', 'adkar-reminder'),
+			$lang,
+			$chosen
+		)
 	);
 }
 
 // Execute the function when admin_notices runs
-add_action('admin_notices', 'adkar');
+add_action('admin_notices', 'adkar_reminder_adkar');
 
 // Styling
 
 //Importing the font with WP recommended approach
-function wp_adkar_reminder_enqueue_fonts()
+function adkar_reminder_enqueue_fonts()
 {
-	if (apply_filters('wp_adkar_reminder_load_google_fonts', true)) {
+	if (apply_filters('adkar_reminder_load_google_fonts', true)) {
 		wp_enqueue_style(
-			'wp-adkar-reminder-droid-kufi',
+			'adkar-reminder-droid-kufi',
 			'https://fonts.googleapis.com/earlyaccess/droidarabickufi.css',
 			[],
 			null
 		);
 	}
 }
-add_action('admin_notices', 'wp_adkar_reminder_enqueue_fonts');
+add_action('admin_notices', 'adkar_reminder_enqueue_fonts');
 
-function adkar_css()
+function adkar_reminder_adkar_css()
 {
 
 	echo "
@@ -109,4 +114,4 @@ function adkar_css()
 	";
 }
 
-add_action('admin_head', 'adkar_css');
+add_action('admin_head', 'adkar_reminder_adkar_css');
